@@ -1,0 +1,46 @@
+# =====================================================
+# 校园全局日志审计分析平台 - 开发环境配置
+# =====================================================
+
+spring:
+  # 数据源配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/campus_log_audit?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: root
+
+  # Redis配置
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    database: 0
+
+  # 邮件配置（开发环境可使用模拟或禁用）
+  mail:
+    host: smtp.qq.com
+    port: 465
+    username: your_email@qq.com
+    password: your_auth_code
+
+# MyBatis-Plus开发环境配置
+mybatis-plus:
+  configuration:
+    # 打印SQL
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 日志级别
+logging:
+  level:
+    com.campus.audit: debug
+    org.springframework: info
+    com.baomidou: debug
+
+# 自定义配置
+project:
+  # JWT配置
+  jwt:
+    # 开发环境使用简单密钥
+    secret: dev-campus-log-audit-jwt-secret-key-2024
+    # 有效期（毫秒）：7天
+    expiration: 604800000
